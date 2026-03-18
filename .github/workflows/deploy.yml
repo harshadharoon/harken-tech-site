@@ -1,0 +1,81 @@
+name: Deploy to AWS Amplify
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION:     us-east-2
+  AMPLIFY_BRANCH: main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Assume GitHub Actions role (shared services)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume:    arn:aws:iam::509221209980:role/GitHubActions-Harshad
+          aws-region:        ${{ env.AWS_REGION }}
+          role-session-name: harken-tech-deploy
+
+      - name: Assume deployment role in prod account
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume:    arn:aws:iam::910345601547:role/AmplifyDeployment-Harshad
+          aws-region:        ${{ env.AWS_REGION }}
+          role-session-name: harken-tech-amplify
+          role-chaining:     true
+
+      - name: Package site
+        run: zip -r site.zip index.html images/ amplify.yml
+
+      - name: Create Amplify deployment
+        id: create_deployment
+        run: |
+          RESULT=$(aws amplify create-deployment \
+            --app-id d3ki5ym7jd8448 \
+            --branch-name ${{ env.AMPLIFY_BRANCH }} \
+            --region ${{ env.AWS_REGION }})
+          echo "job_id=$(echo $RESULT | jq -r '.jobId')"            >> $GITHUB_OUTPUT
+          echo "upload_url=$(echo $RESULT | jq -r '.zipUploadUrl')" >> $GITHUB_OUTPUT
+
+      - name: Upload site zip
+        run: |
+          curl -sS -T site.zip \
+            -H "Content-Type: application/zip" \
+            "${{ steps.create_deployment.outputs.upload_url }}"
+
+      - name: Start deployment
+        run: |
+          aws amplify start-deployment \
+            --app-id d3ki5ym7jd8448 \
+            --branch-name ${{ env.AMPLIFY_BRANCH }} \
+            --job-id ${{ steps.create_deployment.outputs.job_id }} \
+            --region ${{ env.AWS_REGION }}
+
+      - name: Wait for deployment
+        run: |
+          for i in $(seq 1 24); do
+            STATUS=$(aws amplify get-job \
+              --app-id d3ki5ym7jd8448 \
+              --branch-name ${{ env.AMPLIFY_BRANCH }} \
+              --job-id ${{ steps.create_deployment.outputs.job_id }} \
+              --region ${{ env.AWS_REGION }} \
+              --query "job.summary.status" --output text)
+            echo "  Status: $STATUS"
+            if [ "$STATUS" = "SUCCEED" ]; then echo "✓ Deployed."; exit 0; fi
+            if [ "$STATUS" = "FAILED" ] || [ "$STATUS" = "CANCELLED" ]; then echo "✗ $STATUS."; exit 1; fi
+            sleep 10
+          done
+          echo "Timed out."; exit 1

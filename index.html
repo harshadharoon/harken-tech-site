@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harken Tech — Your Partner in Insights</title>
+  <meta name="description" content="Harken Tech is an operational and technology consulting team with 40+ years experience enabling organizations with innovation, advanced analytics and operational efficiencies." />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WVRQ9X5207"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WVRQ9X5207');
+  </script>
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────────────────────── */
+    :root {
+      --green:       #2ECC8E;
+      --mint:        #C8F0DF;
+      --navy:        #1E2A38;
+      --navy-card:   #253443;
+      --dark-btn:    #2B3A4A;
+      --white:       #FFFFFF;
+      --ink:         #1A1A1A;
+      --ink-light:   #4a4a4a;
+      --teal-text:   #2ECC8E;
+      --font:        'Poppins', sans-serif;
+    }
+
+    /* ── RESET ──────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--ink); overflow-x: hidden; }
+    img  { display: block; max-width: 100%; }
+    a    { text-decoration: none; color: inherit; }
+
+    /* ── ANIMATIONS ─────────────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── NAV ────────────────────────────────────────────────────────────── */
+    #navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      box-shadow: 0 1px 12px rgba(0,0,0,0.08);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .nav-logo img {
+      height: 36px;
+      width: auto;
+    }
+
+    .nav-logo-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--green);
+      border-radius: 2px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ───────────────────────────────────────────────────────────── */
+    #welcome {
+      background: var(--green);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+      padding: 6rem 4rem 4rem;
+      max-width: 100%;
+    }
+
+    .hero-content {}
+
+    .hero-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-logo img {
+      height: 48px;
+      width: auto;
+    }
+
+    .hero-logo-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--font);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+    .btn-dark {
+      background: var(--dark-btn);
+      color: var(--white);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .hero-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 580px;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+
+    /* ── VALUE PROP ─────────────────────────────────────────────────────── */
+    #value-prop {
+      background: var(--mint);
+      padding: 6rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--mint);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-icon svg { width: 30px; height: 30px; }
+
+    .card h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      line-height: 1.75;
+    }
+
+    .value-prop-image img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    /* ── WHO WE ARE ─────────────────────────────────────────────────────── */
+    #who-we-are {
+      background: var(--green);
+      padding: 6rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-label img {
+      height: 28px;
+      width: auto;
+    }
+
+    .section-label span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .who-content h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .who-content p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.75;
+    }
+
+    .who-image img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    /* ── SERVICES ───────────────────────────────────────────────────────── */
+    #services {
+      background: var(--navy);
+      padding: 6rem 4rem;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .services-header h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--teal-text);
+      margin-bottom: 1.2rem;
+    }
+
+    .services-header p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.75;
+      max-width: 760px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--navy-card);
+      border-radius: 16px;
+      padding: 2.2rem 1.8rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(46,204,142,0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.4rem;
+    }
+    .service-icon svg { width: 28px; height: 28px; }
+
+    .service-card h3 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal-text);
+      margin-bottom: 0.9rem;
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+    }
+
+    /* ── ABOUT US ───────────────────────────────────────────────────────── */
+    #about-us {
+      background: var(--green);
+      padding: 6rem 4rem;
+    }
+
+    .about-title {
+      font-size: clamp(2.8rem, 6vw, 4rem);
+      font-weight: 800;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .about-intro {
+      font-size: 1rem;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 0 auto 3rem;
+    }
+
+    .about-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+    }
+
+    .about-text p {
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text ul {
+      margin: 0.5rem 0 1.2rem 1.2rem;
+    }
+
+    .about-text ul li {
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.65;
+      margin-bottom: 0.4rem;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    /* team */
+    .team-row {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .team-member {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .team-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      border: 4px solid var(--white);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .team-name {
+      background: var(--dark-btn);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+    }
+
+    /* ── CONTACT ────────────────────────────────────────────────────────── */
+    #contact-us {
+      background: var(--mint);
+      padding: 6rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .contact-content {}
+
+    .contact-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.8rem;
+    }
+    .contact-logo img { height: 36px; width: auto; }
+    .contact-logo-text { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+
+    .contact-content h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .contact-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-image img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 1.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .footer-email a {
+      font-size: 0.8rem;
+      color: var(--teal-text);
+      transition: opacity 0.2s;
+    }
+    .footer-email a:hover { opacity: 0.75; }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #welcome, #value-prop, #who-we-are, #about-body, #contact-us {
+        grid-template-columns: 1fr;
+        padding: 4rem 2rem;
+      }
+
+      #services { padding: 4rem 2rem; }
+      #about-us { padding: 4rem 2rem; }
+      .about-body { grid-template-columns: 1fr; gap: 2rem; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: var(--white); padding: 1.5rem 2rem; gap: 1.2rem; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+
+      footer { padding: 1.5rem 2rem; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#welcome" class="nav-logo">
+        <img src="images/logo.png" alt="Harken Tech logo" />
+        <span class="nav-logo-text">harken tech</span>
+      </a>
+      <div class="nav-toggle" id="navToggle" aria-label="Toggle menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#welcome">Welcome</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about-us">About us</a></li>
+        <li><a href="#contact-us">Contact us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="welcome">
+    <div class="hero-content reveal">
+      <div class="hero-logo">
+        <img src="images/logo.png" alt="Harken Tech" />
+        <span class="hero-logo-text">harken tech</span>
+      </div>
+      <h1 class="hero-h1">Experience excellence<br>with us.</h1>
+      <p class="hero-sub">Your partner in insights</p>
+      <a href="#services" class="btn btn-dark">LEARN MORE</a>
+    </div>
+    <div class="hero-image reveal">
+      <img src="images/hero.png" alt="Harken Tech hero illustration" />
+    </div>
+  </section>
+
+  <!-- VALUE PROP -->
+  <section id="value-prop">
+    <div class="card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2ECC8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="3 9 9 9 9 3"/><polyline points="15 3 15 9 21 9"/><polyline points="21 15 15 15 15 21"/><polyline points="9 21 9 15 3 15"/>
+        </svg>
+      </div>
+      <h2>We'll help perfect your operational model.</h2>
+      <p>With the pace of technology, ranging from IoT, Cloud Computing, Digital transformation, layered on your business of fleet management, asset purchases and ROI. We can provide you unbiased perspective on what fits best for your operational teams.</p>
+    </div>
+    <div class="value-prop-image reveal">
+      <img src="images/value-prop.png" alt="Operational model illustration" />
+    </div>
+  </section>
+
+  <!-- WHO WE ARE -->
+  <section id="who-we-are">
+    <div class="who-content reveal">
+      <div class="section-label">
+        <img src="images/logo.png" alt="" />
+        <span>who we are</span>
+      </div>
+      <h2>Help you solve complex problems</h2>
+      <p>We are an operational and technology consulting team, with 40+ years experience in enabling organizations with innovation, advanced analytics for enabling operational efficiencies.</p>
+    </div>
+    <div class="who-image reveal">
+      <img src="images/who-we-are.png" alt="Who we are illustration" />
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-header reveal">
+      <h2>Our Services</h2>
+      <p>We aim to listen and observe your operations and provide you with a customized series of initiatives. This will be built following a needs assessment, based on conversations with your people, understanding of your processes and tools used to achieve the business goals.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2ECC8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+          </svg>
+        </div>
+        <h3>Business Model</h3>
+        <p>Professional Services to roadmap and/or deliver a program that upskills your people, re-architect processes and technology investment.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2ECC8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+        </div>
+        <h3>Business Execution</h3>
+        <p>We can either hand off a backlog of tasks, programs required to build the targeted level of operational execution or we program manage the initiatives on your behalf.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2ECC8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </div>
+        <h3>Business Monitoring</h3>
+        <p>We provide quarterly check-ins to assess the health of the change management process and outcomes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section id="about-us">
+    <h2 class="about-title reveal">About us</h2>
+    <p class="about-intro reveal">
+      With 40+ years combined experience of operations and IT leadership roles in transportation guiding enterprises through changes in:<br>
+      <strong>Asset and Facility Management / Process Management / Innovation / Cloud Computing / Advanced Analytics</strong>
+    </p>
+
+    <div class="about-body">
+      <div class="about-text reveal">
+        <p>We aim to bring operation discipline to transportation organizations through best practices and technology.</p>
+        <p>So that they can unleash their potential by aligning their people, process and technology. Harken Tech delivers this by working with clients to:</p>
+        <ul>
+          <li>Leverage data from disparate systems internal and external</li>
+          <li>Identifying gaps in process or technology</li>
+          <li>Bringing in advanced analytics through cloud computing and serverless technology</li>
+          <li>Developing bespoke reporting and software that align to specific business process</li>
+          <li>Facilitating change management of frontline to incorporate new process and reporting</li>
+        </ul>
+        <p>Target customers are transportation companies that are looking to implement technology for operational gains. Services can include:</p>
+        <ul>
+          <li>IoT and Telematics evaluation, setup and business process integration</li>
+          <li>Business Intelligence reporting leveraging internal operational datasets from ERP, TMS, WMS and external data</li>
+          <li>Realtime data streaming for enhanced user experiences and timely decision making</li>
+          <li>Executive oversight to network level operations and alignment to strategy</li>
+          <li>Integration services for internal and external systems</li>
+        </ul>
+      </div>
+      <div class="about-image reveal">
+        <img src="images/about.png" alt="About us illustration" />
+      </div>
+    </div>
+
+    <div class="team-row">
+      <div class="team-member reveal">
+        <div class="team-photo">👤</div>
+        <span class="team-name">Ken Trickey</span>
+      </div>
+      <div class="team-member reveal">
+        <div class="team-photo">👤</div>
+        <span class="team-name">Harshad Haroon</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact-us">
+    <div class="contact-content reveal">
+      <div class="contact-logo">
+        <img src="images/logo.png" alt="Harken Tech" />
+        <span class="contact-logo-text">harken tech</span>
+      </div>
+      <h2>Contact us</h2>
+      <div class="contact-btns">
+        <a href="https://outlook.office365.com/owa/calendar/listen@harken-tech.com/bookings/" target="_blank" rel="noopener noreferrer" class="btn btn-green">Booking</a>
+        <a href="mailto:listen@harken-tech.com" class="btn btn-dark">Email</a>
+      </div>
+    </div>
+    <div class="contact-image reveal">
+      <img src="images/contact.png" alt="Contact illustration" />
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-copy">&copy; 2026 Harken Tech. All rights reserved.</span>
+    <span class="footer-email"><a href="mailto:listen@harken-tech.com">listen@harken-tech.com</a></span>
+  </footer>
+
+  <script>
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+    toggle.addEventListener('keydown', e => { if (e.key === 'Enter') links.classList.toggle('open'); });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+    // Scroll reveal via IntersectionObserver
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
