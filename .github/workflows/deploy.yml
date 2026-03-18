@@ -25,14 +25,14 @@ jobs:
       - name: Assume GitHub Actions role (shared services)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume:    arn:aws:iam::509221209980:role/GitHubActions-Harshad
+          role-to-assume:    arn:aws:iam::509221209980:role/GitHubActions-PersonalSites
           aws-region:        ${{ env.AWS_REGION }}
           role-session-name: harken-tech-deploy
 
       - name: Assume deployment role in prod account
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume:    arn:aws:iam::910345601547:role/AmplifyDeployment-Harshad
+          role-to-assume:    arn:aws:iam::910345601547:role/AmplifyDeployment-PersonalSites
           aws-region:        ${{ env.AWS_REGION }}
           role-session-name: harken-tech-amplify
           role-chaining:     true
